@@ -1,9 +1,8 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:to_do_app/fetures/home/home_screen.dart';
 
+// ignore: must_be_immutable
 class TasksNumber extends StatelessWidget {
   TasksNumber({super.key});
   int doneTasks = tasks.fold<int>(0,(count,task)=>

@@ -1,9 +1,8 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:to_do_app/fetures/creating_profile/create_profile_screen.dart';
+import 'package:to_do_app/fetures/home/home_screen.dart';
 
 class ToDoApp extends StatelessWidget {
   const ToDoApp({super.key});
@@ -16,8 +15,12 @@ class ToDoApp extends StatelessWidget {
       splitScreenMode: true,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-          home: CreateProfileScreen(),
+        home:firestOpen() ? CreateProfileScreen() : HomeScreen(),
       ),
     );
   }
+}
+
+bool firestOpen() {
+  return Hive.box('app_settings').get('first_run', defaultValue: true);
 }

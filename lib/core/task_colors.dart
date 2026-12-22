@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class TaskColors {
   static const green = Colors.green;
-  static const lGreen = Colors.lightGreen;
+  static const lGreen = Color.fromARGB(255, 203, 232, 171);
 
   static const blue = Colors.blue;
   static const lBlue = Color.fromARGB(255, 152, 220, 251);

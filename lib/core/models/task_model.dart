@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:to_do_app/core/task_colors.dart';
 part 'task_model.g.dart';
 @HiveType(typeId: 0)
-class TaskModel {
+class TaskModel extends HiveObject{
   @HiveField(0)
   String? title;
   @HiveField(1)

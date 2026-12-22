@@ -15,6 +15,7 @@ void main() async {
   Hive.registerAdapter(UserModelAdapter());
   await Hive.openBox<TaskModel>(AppConstants.taskBox);
   await Hive.openBox<UserModel>(AppConstants.userBox);
+  await Hive.openBox('app_settings');
   // Hive.box<TaskModel>(AppConstants.taskBox).clear();
   runApp(EasyLocalization(
     supportedLocales: [Locale('en'), Locale('ar')],

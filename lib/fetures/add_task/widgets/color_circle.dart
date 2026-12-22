@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:to_do_app/fetures/add_task/add_task_screen.dart';
 
+// ignore: must_be_immutable
 class ColorCircle extends StatelessWidget {
   final int i;
   final VoidCallback onTap;
@@ -12,8 +13,6 @@ class ColorCircle extends StatelessWidget {
       required this.i
       });
   Color color;
-  
-
   @override
   Widget build(BuildContext context) {
     return InkWell(

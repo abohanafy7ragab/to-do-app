@@ -7,17 +7,20 @@ import 'package:to_do_app/core/task_colors.dart';
 import 'package:to_do_app/fetures/add_task/widgets/color_circle.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  AddTaskScreen({super.key});
+  const AddTaskScreen({super.key});
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
 }
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
-  String? myValue ;
+  String? myValue;
   var titleControlller = TextEditingController();
   var descriptionControlller = TextEditingController();
   var statusControlller = TextEditingController();
+
+  final _formKey0 = GlobalKey<FormState>();
+  
 
   int seclectedIndexColor = isSelected2.indexOf(true);
   @override
@@ -73,18 +76,27 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   ),
                 ),
                 ////////////////////////////////
-                TextFormField(
-                  controller: titleControlller,
-                  onTapOutside: (event) {
-                    FocusManager.instance.primaryFocus?.unfocus();
-                  },
-                  decoration: InputDecoration(
-                    hintText: "Title",
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
+                Form(
+                  key: _formKey0,
+                  child: TextFormField(
+                    controller: titleControlller,
+                    onTapOutside: (event) {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                    },
+                    decoration: InputDecoration(
+                      hintText: "Title",
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      fillColor: Colors.white,
+                      filled: true,
                     ),
-                    fillColor: Colors.white,
-                    filled: true,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'الرجاء إدخال عنوان المهمة';
+                      }
+                      return null;
+                    },
                   ),
                 ),
                 ///////////////////////////////////  1111111
@@ -100,6 +112,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   ),
                 ),
                 TextField(
+                  
                   controller: descriptionControlller,
                   onTapOutside: (event) {
                     FocusManager.instance.primaryFocus?.unfocus();
@@ -112,6 +125,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                       hintText: "Task Description ..",
                       fillColor: Colors.white,
                       filled: true),
+                  
+                  
                 ),
                 /////////////////////////22222222
                 15.verticalSpace,
@@ -176,26 +191,29 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 30.verticalSpace,
                 GestureDetector(
                   onTap: () {
+                    if(_formKey0.currentState!.validate() 
+                    ){
                     saveTask(TaskModel(
                         title: titleControlller.text,
                         description: descriptionControlller.text,
-                        status: statusControlller.text==""?"pending":
-                         statusControlller.text,
+                        status: statusControlller.text == ""
+                            ? "pending"
+                            : statusControlller.text,
                         color: colors[isSelected2.indexOf(true)]));
                     Navigator.pop(context);
-                    
+                    }
                   },
                   child: Container(
                     height: 50.h,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
+                        borderRadius: BorderRadius.circular(15.r),
                         color: Colors.indigo),
                     child: Center(
                       child: Text(
                         "save task",
                         style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 17.sp,
                             color: Colors.white,
                             fontWeight: FontWeight(600)),
                       ),
