@@ -66,7 +66,7 @@ class _TaskDialogState extends State<TaskDialog> {
               
                 myValue1 = value;
               widget.task.status = value!;
-             
+              widget.task.save();
             },
           ),
           30.verticalSpace,

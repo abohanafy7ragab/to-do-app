@@ -67,7 +67,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                     backgroundColor: MyBottomSheet.photo == null
                         ? Colors.grey.shade400
                         : null,
-                    backgroundImage: MyBottomSheet.photo == null
+                    backgroundImage: MyBottomSheet.photo != null
                         ? Image.file(File(MyBottomSheet.photo?.path ?? ""))
                             .image
                         : null,
